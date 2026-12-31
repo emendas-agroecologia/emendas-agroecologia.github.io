@@ -134,10 +134,12 @@ a{color:var(--anil-2)}
   .hero h1{font-size:clamp(36px,13cqi,64px)}
 }
 
-/* cabeçalho e rodapé no azul mais fundo do açude; abertura, números e convite no azul do açude */
-.topo,footer{--fundo:#072A33; --fundo-2:#0B3B47; --fundo-3:#2F6E7B; --claro-2:#CDE2E5; --apagado:#A8C6CA}
-.topo{background:transparent;border-bottom-color:transparent}
-.topo.rolou{background:var(--fundo);border-bottom-color:var(--linha);backdrop-filter:none}
+/* cabeçalho e rodapé na cor do cabeçalho do sistema, com o fio amarelo do ipê separando do resto da página (31/12/2026, diretor-geral:
+   "o cabeçalho e o rodapé, a cor" → opção A; o azul mais fundo de antes parecia preto) */
+.topo,footer{--fundo:#0B3B47; --fundo-2:#12505E; --fundo-3:#2F6E7B; --claro-2:#CDE2E5; --apagado:#A8C6CA; --fio:#E8B931}
+.topo{background:transparent;border-bottom:4px solid transparent}
+.topo.rolou{background:var(--fundo);border-bottom-color:var(--fio);backdrop-filter:none}
+footer{border-top:4px solid var(--fio)}
 
 /* seções claras: as cores das telas do sistema (fundo #EEF3F2, cartões brancos, texto #132320, ação #0F5F70, emendas #1E7F6E e #A0306F) */
 section.bloco{--fundo:#EEF3F2; --fundo-2:#E2EBE9; --fundo-3:#C3D1CE; --claro:#132320; --claro-2:#33443F; --apagado:#485956;
@@ -235,7 +237,7 @@ section.bloco{position:relative;padding:48px 0;background:var(--fundo)}
    dispositivos, em pé e deitado"): marca, Realização e Caminhos; embaixo, a LGPD. 1100 px ou mais: três colunas iguais. De 600 a 1099
    (iPad em pé e deitado pequeno, celular deitado): a marca na linha de cima e os dois grupos lado a lado. Abaixo de 600 (celular em pé):
    a marca em cima e os grupos um embaixo do outro. Tela baixa (celular deitado): menos espaço em cima e embaixo. */
-footer{padding:48px 0 24px;background:var(--fundo);border-top:1px solid var(--linha);color:var(--claro-2);font-size:var(--t-md)}
+footer{padding:48px 0 24px;background:var(--fundo);color:var(--claro-2);font-size:var(--t-md)}
 footer .wrap{display:grid;gap:32px;max-width:1180px}
 footer .pe-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start}
 footer .pe-m{display:flex;align-items:flex-start;gap:16px;min-width:0}
