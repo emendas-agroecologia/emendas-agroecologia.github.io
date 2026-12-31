@@ -134,11 +134,14 @@ a{color:var(--anil-2)}
   .hero h1{font-size:clamp(36px,13cqi,64px)}
 }
 
-/* cabeçalho e rodapé na cor do cabeçalho do sistema, com o fio amarelo do ipê separando do resto da página (31/12/2026, diretor-geral:
-   "o cabeçalho e o rodapé, a cor" → opção A; o azul mais fundo de antes parecia preto) */
-.topo,footer{--fundo:#0B3B47; --fundo-2:#12505E; --fundo-3:#2F6E7B; --claro-2:#CDE2E5; --apagado:#A8C6CA; --fio:#E8B931}
-.topo{background:transparent;border-bottom:4px solid transparent}
-.topo.rolou{background:var(--fundo);border-bottom-color:var(--fio);backdrop-filter:none}
+/* cabeçalho branco com o texto escuro e o fio amarelo do ipê, sempre à vista (31/12/2026, diretor-geral: "cabeçalho branco com texto
+   escuro"); o rodapé na cor do cabeçalho do sistema, com o mesmo fio */
+.topo{--fundo:#FFFFFF; --fundo-2:#FFFFFF; --fundo-3:#C3D1CE; --claro:#0B3B47; --claro-2:#485956; --apagado:#485956; --anil:#0F5F70; --anil-2:#0F5F70; --linha:#C3D1CE; --foco:#0F5F70; --fio:#E8B931; --no-botao:#FFFFFF}
+footer{--fundo:#0B3B47; --fundo-2:#12505E; --fundo-3:#2F6E7B; --claro-2:#CDE2E5; --apagado:#A8C6CA; --fio:#E8B931}
+.topo,.topo.rolou{background:var(--fundo);border-bottom:4px solid var(--fio);backdrop-filter:none}
+.topo .menu a.btn{color:var(--no-botao)}
+.topo .menu a.btn:hover{color:var(--anil)}
+.hero{margin-top:0}
 footer{border-top:4px solid var(--fio)}
 
 /* seções claras: as cores das telas do sistema (fundo #EEF3F2, cartões brancos, texto #132320, ação #0F5F70, emendas #1E7F6E e #A0306F) */
@@ -239,23 +242,38 @@ section.bloco{position:relative;padding:48px 0;background:var(--fundo)}
    a marca em cima e os grupos um embaixo do outro. Tela baixa (celular deitado): menos espaço em cima e embaixo. */
 footer{padding:48px 0 24px;background:var(--fundo);color:var(--claro-2);font-size:var(--t-md)}
 footer .wrap{display:grid;gap:32px;max-width:1180px}
-footer .pe-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start}
-footer .pe-m{display:flex;align-items:flex-start;gap:16px;min-width:0}
+footer .pe-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-bottom:32px;border-bottom:2px solid var(--linha)}
+footer .pe-m{display:flex;align-items:center;gap:16px;min-width:0}
 footer .pe-m img{width:56px;height:56px;flex:none;display:block}
 footer .pe-m>div{display:grid;gap:4px;min-width:0}
 footer b{display:block;color:var(--claro);font:600 var(--t-xl)/1.15 var(--fonte-marca)}
-footer .pe-m span{line-height:1.4;max-width:32ch}
+footer .pe-m span{line-height:1.4}
+footer .pe-bts{display:flex;flex-wrap:wrap;gap:12px}
+footer .pe-bt{display:inline-flex;align-items:center;justify-content:center;min-height:var(--alvo);padding:12px 24px;background:var(--claro);color:var(--fundo);border:2px solid var(--claro);font-weight:600;text-decoration:none}
+footer .pe-bt.v{background:transparent;color:var(--claro)}
+footer .pe-bt:hover{background:var(--fio);border-color:var(--fio);color:var(--fundo)}
+footer .pe-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.1fr);gap:32px;align-items:start}
+footer .pe-em{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+footer .pe-em li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-left:4px solid var(--fio);background:var(--fundo-2)}
+footer .pe-em li.b{border-left-color:var(--lilas)}
+footer .pe-em img{width:40px;height:40px;flex:none;background:var(--claro);padding:4px;display:block}
+footer .pe-em b{font:600 var(--t-md)/1.25 var(--fonte-marca)}
+footer .pe-em span{display:block;font-size:var(--t-sm);margin-top:4px}
 footer .pe-h{margin:0 0 12px;color:var(--claro-2);font-size:var(--t-sm);font-weight:600}
 footer .pe-lista,footer .pe-acs{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--claro);line-height:1.35}
 footer .pe-lista small{display:block;color:var(--claro-2);font-size:var(--t-sm)}
 footer .pe-acs{gap:0;margin-top:-12px}
-footer .pe-acs a{display:inline-flex;align-items:center;min-height:var(--alvo);color:var(--claro);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-footer .pe-acs a:hover{color:var(--folha)}
-footer .pe-base{border-top:2px solid var(--linha);padding-top:16px}
+footer .pe-acs a,footer .pe-sobe{display:inline-flex;align-items:center;gap:8px;min-height:var(--alvo);color:var(--claro);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+footer .pe-acs a:hover,footer .pe-sobe:hover{color:var(--fio)}
+footer .pe-mapa{width:100%;height:auto;display:block;opacity:.9}
+footer .pe-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;border-top:2px solid var(--linha);padding-top:16px}
 footer .pe-l{margin:0;max-width:none;font-size:var(--t-sm);line-height:1.5}
-@media (max-width:1099px){footer .pe-g{grid-template-columns:repeat(2,minmax(0,1fr))}footer .pe-m{grid-column:1/-1}}
-@media (max-width:599px){footer{padding:32px 0 24px}footer .wrap{gap:24px}footer .pe-g{grid-template-columns:minmax(0,1fr);gap:24px}footer .pe-m img{width:44px;height:44px}}
-@media (max-height:500px) and (min-width:600px){footer{padding:24px 0 16px}footer .wrap{gap:16px}footer .pe-g{gap:16px 32px}footer .pe-m img{width:44px;height:44px}}
+/* tablet e notebook estreito: duas colunas, o mapa ao lado das emendas */
+@media (max-width:1099px){footer .pe-g{grid-template-columns:repeat(2,minmax(0,1fr))}footer .pe-mapa{grid-row:1;grid-column:2;max-width:360px;justify-self:end}footer .pe-em{grid-row:1;grid-column:1}}
+/* celular em pé: uma coluna; botões na largura toda; o mapa sai (já está na abertura) */
+@media (max-width:599px){footer{padding:32px 0 24px}footer .wrap{gap:24px}footer .pe-topo{padding-bottom:24px}footer .pe-bts{width:100%;display:grid}footer .pe-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}footer .pe-em{grid-column:1/-1;grid-row:auto}footer .pe-mapa{display:none}footer .pe-m img{width:44px;height:44px}footer .pe-base{flex-direction:column;align-items:flex-start}}
+/* celular e tablet deitados (pouca altura): tudo numa faixa só, mais baixa; sem o mapa */
+@media (max-height:500px) and (min-width:600px){footer{padding:24px 0 16px}footer .wrap{gap:16px}footer .pe-topo{padding-bottom:16px}footer .pe-m img{width:40px;height:40px}footer .pe-g{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:16px 24px}footer .pe-em{grid-row:auto;grid-column:auto;gap:8px}footer .pe-em li{padding:8px 12px}footer .pe-mapa{display:none}}
 
 /* entrada de cena: o título sobe linha a linha e os blocos aparecem ao rolar */
 @keyframes sobe{from{transform:translateY(105%)}to{transform:none}}
@@ -418,17 +436,24 @@ footer .pe-l{margin:0;max-width:none;font-size:var(--t-sm);line-height:1.5}
 
 <footer id="rodape" tabindex="-1">
   <div class="wrap">
-    <div class="pe-g">
-      <div class="pe-m"><img src="/sistema/assets/marca.svg" alt="" width="56" height="56"><div><b>Emendas Agroecologia</b><span>Agroecologia urbana e quintais produtivos no IFRN Campus Apodi</span></div></div>
-      <div class="pe-col"><p class="pe-h">Realização</p><ul class="pe-lista"><li>IFRN Campus Apodi<small>execução</small></li><li>MDA<small>SAF e SEAB</small></li><li>FUNCERN<small>gestão financeira</small></li></ul></div>
-      <div class="pe-col"><p class="pe-h">Caminhos</p><ul class="pe-acs">
-        <li><a href="/sistema/">Entrar no sistema</a></li>
-        <li><a href="/sistema/simulacao.html">Experimentar sem cadastro</a></li>
-        <li><a href="#campo">O que o sistema faz</a></li>
-        <li><a href="#inicio">Voltar ao início</a></li>
-      </ul></div>
+    <div class="pe-topo">
+      <div class="pe-m"><img src="/sistema/assets/marca.svg" alt="" width="56" height="56"><div><b>Emendas Agroecologia</b><span>Do quintal ao relatório, no mesmo dia.</span></div></div>
+      <div class="pe-bts"><a class="pe-bt" href="/sistema/">Entrar no sistema</a><a class="pe-bt v" href="/sistema/simulacao.html">Experimentar sem cadastro</a></div>
     </div>
-    <div class="pe-base"><p class="pe-l">Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</p></div>
+    <div class="pe-g">
+      <ul class="pe-em" aria-label="As duas emendas">
+        <li><img src="/sistema/assets/simbolo-mineiro.svg" alt="" width="40" height="40"><div><b>Agroecologia Urbana e Periurbana</b><span>Dep. Fernando Mineiro · R$ 200 mil</span></div></li>
+        <li class="b"><img src="/sistema/assets/simbolo-bonavides.svg" alt="" width="40" height="40"><div><b>Quintais Produtivos Agroecológicos</b><span>Dep. Natália Bonavides · R$ 300 mil</span></div></li>
+      </ul>
+      <div class="pe-col"><p class="pe-h">Realização</p><ul class="pe-lista"><li>IFRN Campus Apodi<small>execução</small></li><li>MDA<small>SAF e SEAB</small></li><li>FUNCERN<small>gestão financeira</small></li></ul></div>
+      <div class="pe-col"><p class="pe-h">Nesta página</p><ul class="pe-acs">
+        <li><a href="#campo">O que o sistema faz</a></li>
+        <li><a href="#emendas">As emendas</a></li>
+        <li><a href="#perfis">Para quem</a></li>
+      </ul></div>
+      <img class="pe-mapa" src="/sistema/assets/rn-pontos.svg" alt="" width="920" height="550">
+    </div>
+    <div class="pe-base"><p class="pe-l">Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</p><a class="pe-sobe" href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a></div>
   </div>
 </footer>
 
